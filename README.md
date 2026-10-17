@@ -96,3 +96,4 @@ python -m pytest tests
 Tests use synthetic fixtures and block real network connections. AI-assisted contributions are welcome when the contributor understands the change, checks it, and explains how it was verified.
 
 Maintained by [Jess Maddox](https://github.com/jessecmaddox3). Released under the [MIT license](LICENSE). Independently developed; not affiliated with or endorsed by Sleeper, ESPN, the NFL, or data providers.
+
