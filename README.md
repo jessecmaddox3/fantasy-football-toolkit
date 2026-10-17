@@ -43,7 +43,7 @@ The demo uses entirely fictional players and invented projections. Once installe
 - **Lineups:** solve starting slots and flex eligibility together, compare current and recommended starters, and account for kickoff locks, byes and unavailable players.
 - **Weekly consensus:** attach dated FantasyPros positional ranks as an extra reference, with explicit unavailable/unmatched notices. The optimizer still uses your league's scoring.
 - **Weekly briefs:** combine standings, roster flags, upcoming byes, waiver settings, deadlines and lineup decisions across configured leagues. Sleeper also supports retrospective bench-point analysis.
-- **Dynasty rookie boards:** select first-year players and optionally join DynastyProcess trade values. Its comparison columns currently use superflex values, even for a one-QB league.
+- **Dynasty rookie boards:** select first-year players and optionally join DynastyProcess trade values, using `value_1qb`/`ecr_1qb` for one-QB leagues and `value_2qb`/`ecr_2qb` for superflex leagues.
 
 This is an **alpha developer tool**. It does not submit waiver claims, trades, lineup changes or messages. You make changes in your fantasy platform yourself.
 
@@ -129,3 +129,4 @@ python -m pytest tests
 Tests use synthetic fixtures and block real network connections. AI-assisted contributions are welcome when the contributor understands the change, checks it, and explains how it was verified.
 
 Maintained by [Jess Maddox](https://github.com/jessecmaddox3). Released under the [MIT license](LICENSE). Independently developed; not affiliated with or endorsed by Sleeper, ESPN, the NFL, or data providers.
+
