@@ -7,7 +7,6 @@ The toolkit includes draft boards, weekly lineup analysis, dated consensus refer
 - Improve installation documentation based on a clean setup on Windows, macOS or Linux.
 - Add focused regression examples for supported scoring formats and unusual flex combinations.
 - Expand ESPN scoring mappings only where semantics are documented and testable.
-- Add primary/co-owner roster selection for Sleeper with a safe ambiguity error.
 - Support optional public ESPN league access without requiring cookies.
 - Improve explicit data freshness reporting and live-provider error messages.
 - Separate one-QB and superflex DynastyProcess rookie comparison columns.

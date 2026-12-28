@@ -131,6 +131,7 @@ def sleeper_standings(
     }
     owners = {str(u.get("user_id")): u.get("display_name") or "unknown" for u in users}
 
+    managed = roster_module.sleeper_roster_for_user(rosters, user_id)
     out = []
     for row in rosters:
         settings = row.get("settings") or {}
@@ -144,7 +145,7 @@ def sleeper_standings(
                 ties=int(settings.get("ties") or 0),
                 points_for=float(settings.get("fpts") or 0)
                 + float(settings.get("fpts_decimal") or 0) / 100,
-                mine=owner_id == str(user_id),
+                mine=row is managed,
             )
         )
     return tuple(sorted(out, key=lambda s: (-s.wins, s.losses, -s.points_for)))

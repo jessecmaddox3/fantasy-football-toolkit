@@ -99,11 +99,27 @@ def load_rules(
 
 # ------------------------------------------------------------------- Sleeper
 
+def sleeper_roster_for_user(rosters: list[dict], user_id: str | None) -> dict | None:
+    """Find the unique roster managed by a Sleeper owner or co-owner."""
+    if not user_id:
+        return None
+    target = str(user_id)
+    match = None
+    for row in rosters:
+        co_owners = row.get("co_owners") or []
+        if str(row.get("owner_id")) != target and not (
+            isinstance(co_owners, list) and target in co_owners
+        ):
+            continue
+        if match is not None:
+            raise ValueError("Configured Sleeper user matches multiple rosters; check the league and user ID.")
+        match = row
+    return match
+
+
 def sleeper_team(ref: LeagueRef, rosters: list[dict]) -> Team:
     """The configured manager's roster out of a Sleeper ``/rosters`` payload."""
-    mine = next(
-        (r for r in rosters if str(r.get("owner_id")) == str(ref.user_id)), None
-    )
+    mine = sleeper_roster_for_user(rosters, ref.user_id)
     if mine is None:
         return Team(key=ref.key, name=ref.name, platform="sleeper", team_id="")
 

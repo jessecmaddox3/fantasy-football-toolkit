@@ -88,10 +88,13 @@ def test_custom_league_board_uses_configured_id_and_season(tmp_path, monkeypatch
     assert all(req.method == "GET" for req in routes.requests)
 
 
-def test_custom_league_weekly_brief_writes_locally(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("user_id", ["200001", "999001"])
+def test_custom_league_weekly_brief_writes_locally(tmp_path, monkeypatch, capsys, user_id):
     from tests.conftest import fixture_json, fixture_text, RecordingRoutes
+    rosters = fixture_json("sleeper_rosters.json")
+    rosters[0]["co_owners"] = ["999001"]
     routes = RecordingRoutes({
-        "/league/100001/rosters": fixture_json("sleeper_rosters.json"),
+        "/league/100001/rosters": rosters,
         "/league/100001/users": fixture_json("sleeper_users.json"),
         "/league/100001": fixture_json("sleeper_league_redraft.json"),
         "/projections/nfl/2026/1": fixture_json("sleeper_week1_projections.json"),
@@ -102,8 +105,11 @@ def test_custom_league_weekly_brief_writes_locally(tmp_path, monkeypatch, capsys
     })
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", lambda self, req: routes.handler(req))
     path = tmp_path / "leagues.toml"
-    path.write_text(VALID)
+    path.write_text(VALID.replace("200001", user_id))
     assert cli.main(["brief", "--config", str(path), "--week", "1", "--ignore-locks"]) == 0
     assert (tmp_path / "data/out/brief_week1.md").is_file()
-    assert "Home league" in capsys.readouterr().out
+    text = capsys.readouterr().out
+    assert "Home league" in text
+    assert f"1 of {len(rosters)}" in text
+    assert "roster is empty" not in text
     assert all(req.method == "GET" for req in routes.requests)

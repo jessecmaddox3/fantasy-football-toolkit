@@ -45,6 +45,19 @@ def test_an_owner_with_no_roster_in_the_league_comes_back_empty():
     assert not team.drafted
 
 
+def test_a_co_owner_gets_the_same_team_as_its_primary_owner():
+    rows = [dict(ROSTERS[0], owner_id="other", co_owners=["200001"]), *ROSTERS[1:]]
+    assert roster.sleeper_team(SLEEPER_REF, rows) == roster.sleeper_team(SLEEPER_REF, ROSTERS)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_primary_owner_and_co_owner_of_different_rosters_is_ambiguous(reverse):
+    rows = [{"roster_id": 1, "owner_id": "200001", "co_owners": None},
+            {"roster_id": 2, "co_owners": ["200001"]}]
+    with pytest.raises(ValueError, match="multiple rosters"):
+        roster.sleeper_team(SLEEPER_REF, rows[::-1] if reverse else rows)
+
+
 def test_the_waiver_state_comes_off_roster_settings():
     team = roster.sleeper_team(SLEEPER_REF, ROSTERS)
     assert team.waiver_budget_used == 0
